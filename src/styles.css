@@ -1,0 +1,570 @@
+:root{
+  --bg:#0b1220;
+  --card:#0f1a30;
+  --text:#e8eefc;
+  --muted:#a9b7d0;
+  --line:rgba(255,255,255,.12);
+  --accent:#4cc9f0;
+  --bad:#ff5c7a;
+  --good:#2ee59d;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  background:linear-gradient(180deg, var(--bg), #070b15);
+  color:var(--text);
+}
+a{color:var(--accent)}
+.container{
+  max-width:1200px;
+  margin:0 auto;
+  padding:18px;
+}
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:14px;
+}
+.h1{
+  font-size:20px;
+  font-weight:700;
+}
+.card{
+  background:rgba(15,26,48,.92);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+.row{display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end}
+.label{
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+input, select, textarea{
+  background:#071022;
+  border:1px solid var(--line);
+  color:var(--text);
+  padding:10px 10px;
+  border-radius:10px;
+  outline:none;
+}
+input::placeholder, textarea::placeholder{color:rgba(232,238,252,.45)}
+button{
+  border:1px solid var(--line);
+  background:#0b1730;
+  color:var(--text);
+  padding:10px 12px;
+  border-radius:12px;
+  cursor:pointer;
+}
+button.primary{
+  background:rgba(76,201,240,.18);
+  border-color:rgba(76,201,240,.45);
+}
+button.danger{
+  background:rgba(255,92,122,.14);
+  border-color:rgba(255,92,122,.4);
+}
+button:disabled{opacity:.5; cursor:not-allowed}
+.badge{
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:12px;
+  border:1px solid var(--line);
+  color:var(--muted);
+}
+.badge.active{border-color:rgba(46,229,157,.4); color:#caffef; background:rgba(46,229,157,.12)}
+.badge.planned{border-color:rgba(76,201,240,.4); color:#dff7ff; background:rgba(76,201,240,.12)}
+.badge.standby{border-color:rgba(255,214,102,.35); color:#fff3d6; background:rgba(255,214,102,.10)}
+.badge.complete{border-color:rgba(180,180,255,.35); color:#e8e8ff; background:rgba(180,180,255,.10)}
+.badge.cancelled{border-color:rgba(255,92,122,.4); color:#ffdbe2; background:rgba(255,92,122,.10)}
+.tableWrap{overflow:auto; border-radius:14px; border:1px solid var(--line)}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:980px;
+}
+th, td{
+  padding:10px 10px;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+  font-size:13px;
+}
+th{
+  text-align:left;
+  color:var(--muted);
+  background:rgba(7,16,34,.65);
+  position:sticky;
+  top:0;
+  z-index:1;
+}
+tr:hover td{background:rgba(255,255,255,.03)}
+.small{font-size:12px; color:var(--muted)}
+.kpi{
+  display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+}
+.kpi .pill{
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:6px 10px;
+  color:var(--muted);
+  font-size:12px;
+}
+.drawerOverlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  display:flex;
+  justify-content:flex-end;
+  z-index:1000;
+}
+.drawer{
+  width:min(520px, 92vw);
+  height:100%;
+  background:rgba(10,18,34,.98);
+  border-left:1px solid var(--line);
+  padding:16px;
+  overflow:auto;
+}
+.drawerHeader{
+  display:flex; justify-content:space-between; gap:12px; align-items:flex-start;
+}
+.drawerTitle{font-size:16px; font-weight:700}
+.hr{height:1px; background:var(--line); margin:12px 0}
+.tabs{
+  display:flex; gap:8px; flex-wrap:wrap;
+}
+.tab{
+  padding:8px 10px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  color:var(--muted);
+}
+.tab.active{
+  color:var(--text);
+  border-color:rgba(76,201,240,.45);
+  background:rgba(76,201,240,.14);
+}
+.warning{
+  border:1px solid rgba(255,92,122,.4);
+  background:rgba(255,92,122,.10);
+  padding:10px;
+  border-radius:12px;
+  color:#ffdbe2;
+  
+}
+/* ✅ Make sure the page can truly fill the viewport */
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+}
+
+/* ✅ Normal layout */
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ✅ area under header becomes the main scroll area */
+.page {
+  flex: 1;
+  overflow: auto;
+  padding-top: 12px;
+}
+
+/* ✅ schedule table scroll container */
+.tableWrap {
+  flex: 1;
+  overflow: auto;
+  margin-top: 12px;
+}
+
+/* ✅ FULL SCREEN MODE (this overrides any max-width/margins) */
+.container.fullscreen {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+
+  width: 100vw !important;
+  height: 100vh !important;
+
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+
+  padding: 16px !important;
+  z-index: 999999 !important;
+
+  overflow: hidden !important;
+  background: var(--bg, #0b1220);
+}
+
+/* ✅ Prevent the whole page behind it from scrolling */
+body:has(.container.fullscreen) {
+  overflow: hidden;
+}
+/* ✅ REQUIRED for flex scrolling to work */
+.header {
+  flex: 0 0 auto;
+}
+
+.page {
+  flex: 1 1 auto;
+  min-height: 0;   /* ✅ this fixes fullscreen scrolling */
+  overflow: auto;
+}
+
+.tableWrap {
+  flex: 1 1 auto;
+  min-height: 0;   /* ✅ this fixes table scrolling inside fullscreen */
+  overflow: auto;
+}
+/* Extra safety if the table is forcing height */
+.tableWrap > * {
+  min-height: 0;
+}
+/* ✅ Fullscreen must be a flex column layout */
+.container.fullscreen {
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+}
+
+/* ✅ This becomes the scroll area */
+.container.fullscreen .page {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow: hidden !important; /* page itself won't scroll, table will */
+}
+
+/* ✅ This is what will scroll (schedule table) */
+.container.fullscreen .tableWrap {
+  height: calc(100vh - 290px) !important;
+  overflow: auto !important;
+  min-height: 0 !important;
+  border-radius: 12px;
+}
+
+/* ✅ Map should also fill remaining height */
+.container.fullscreen .mapWrap {
+  height: calc(100vh - 180px) !important;
+}
+/* ✅ Make the content area able to stretch */
+.page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ✅ Map wrapper MUST stretch */
+.mapWrap {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  margin-top: 12px;
+  border-radius: 16px; /* optional - looks clean */
+}
+
+/* ✅ Leaflet container must have height */
+.leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+}
+.mapWrap {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+/* ✅ Row highlight + hover */
+.table .row {
+  cursor: pointer;
+}
+
+.table .row:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.table .rowSelected {
+  background: rgba(59, 130, 246, 0.18) !important;
+  outline: 1px solid rgba(59, 130, 246, 0.6);
+}
+
+.table .rowConflict {
+  position: relative;
+}
+
+.table .rowConflict td:first-child::before {
+  content: "⚠";
+  margin-right: 6px;
+  color: var(--bad);
+}
+
+/* ✅ Map search overlay */
+.mapSearch {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 999;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.mapSearchInput {
+  width: 320px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  outline: none;
+}
+
+.mapSearchInput::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.mapSearchBtn {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+  cursor: pointer;
+}
+
+.mapSearchBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mapSearchCount {
+  font-size: 12px;
+  opacity: 0.75;
+}
+/* ✅ FIX: Keep the schedule table in a single line per row */
+.tableWrap {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ✅ Table should be wider than the screen, so it scrolls sideways */
+.table {
+  width: max-content;
+  min-width: 1400px;
+  border-collapse: collapse;
+}
+
+/* ✅ Stop cells from wrapping onto multiple lines */
+.table th,
+.table td {
+  white-space: nowrap;
+  vertical-align: middle;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ✅ Notes still look clean */
+.table td.notesCell {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ✅ Selected row highlight */
+.table .rowSelected {
+  background: rgba(59, 130, 246, 0.18) !important;
+  outline: 1px solid rgba(59, 130, 246, 0.6);
+}
+
+/* ✅ Hover */
+.table .row:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ✅ Conflict indicator */
+.table .rowConflict td:first-child::before {
+  content: "⚠";
+  margin-right: 6px;
+  color: var(--bad);
+}
+/* ✅ SINGLE scroll wrapper (App.tsx uses tableWrap) */
+.tableWrap {
+  width: 100%;
+  overflow: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ✅ Force horizontal scrolling instead of wrapping */
+.table {
+  width: 100%;
+  min-width: 1600px; /* makes it scroll sideways */
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  white-space: nowrap;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+  vertical-align: middle;
+}
+
+/* ✅ Notes can truncate clean */
+.table td.notesCell {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ✅ Hover */
+.table .row {
+  cursor: pointer;
+}
+.table .row:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ✅ Selected row */
+.table .rowSelected {
+  background: rgba(59, 130, 246, 0.18) !important;
+  outline: 1px solid rgba(59, 130, 246, 0.6);
+}
+
+/* ✅ Conflict icon */
+.table .rowConflict td:first-child::before {
+  content: "⚠";
+  margin-right: 6px;
+  color: var(--bad);
+}
+/* ✅ HARD RESET: Force TRUE table layout (fixes the "2-line rows" issue) */
+.table {
+  display: table !important;
+  width: 100% !important;
+  min-width: 1600px !important;
+  border-collapse: collapse !important;
+  table-layout: auto !important;
+}
+
+.table thead {
+  display: table-header-group !important;
+}
+
+.table tbody {
+  display: table-row-group !important;
+}
+
+.table tr,
+.table .row {
+  display: table-row !important;
+}
+
+.table th,
+.table td {
+  display: table-cell !important;
+  white-space: nowrap !important;
+  padding: 12px 14px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  text-align: left !important;
+  vertical-align: middle !important;
+}
+
+/* ✅ Notes cell truncation */
+.table td.notesCell {
+  max-width: 260px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* ✅ Wrapper scroll */
+.tableWrap {
+  width: 100% !important;
+  overflow: auto !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+/* ✅ ALSAY watermark logo background */
+.container {
+  position: relative;
+}
+
+/* watermark */
+.container::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  background-image: url("/src/assets/alsay-logo.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 520px;
+
+  opacity: 0.06; /* 👈 change to 0.03–0.10 if needed */
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* keep all UI above the watermark */
+.container > * {
+  position: relative;
+  z-index: 1;
+}
+/* ✅ Thicker row lines + vertical column lines (tableWrap) */
+.tableWrap table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+/* Header cells */
+.tableWrap thead th {
+  border-bottom: 3px solid rgba(255, 255, 255, 0.18); /* thicker row line */
+  border-right: 2px solid rgba(255, 255, 255, 0.10);  /* vertical column lines */
+  padding: 14px 12px;
+}
+
+/* remove the last vertical line */
+.tableWrap thead th:last-child {
+  border-right: none;
+}
+
+/* Body cells */
+.tableWrap tbody td {
+  border-bottom: 3px solid rgba(255, 255, 255, 0.14); /* thicker row line */
+  border-right: 2px solid rgba(255, 255, 255, 0.08);  /* vertical column lines */
+  padding: 14px 12px;
+}
+
+/* remove the last vertical line */
+.tableWrap tbody td:last-child {
+  border-right: none;
+}
+
+/* Optional: cleaner hover */
+.tableWrap tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+
+
